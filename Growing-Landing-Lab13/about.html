@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обо мне — Growing Landing</title>
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="index.html"><span>Growing</span> Landing</a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="index.html#projects">Проекты</a>
+      <a href="about.html" class="active">Обо мне</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="index.html#contacts">Связаться</a>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="profile">
+        <div class="avatar">👨‍💻</div>
+        <h2>Акимбек</h2>
+        <p class="role">Веб-разработчик</p>
+        <p class="small">Создаю современные веб-проекты и учусь новому каждый день.</p>
+      </div>
+      <div>
+        <p class="breadcrumbs">Главная / Обо мне</p>
+        <h1>Обо мне</h1>
+        <p class="lead">Привет! Я начинающий веб-разработчик. Здесь вы можете узнать больше обо мне, моих проектах и навыках.</p>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <section class="card card-level">
+        <h3>📊 Мой уровень разработчика</h3>
+        <p class="row"><span>Количество проектов:</span> <b id="projectsCountOut">—</b></p>
+        <p class="row"><span>Опыт (месяцев):</span> <b id="experienceOut">—</b></p>
+        <p class="row"><span>Возраст:</span> <b id="ageOut">—</b></p>
+        <div class="result" id="levelBox">
+          <small>Ваш уровень:</small>
+          <strong id="level">—</strong>
+        </div>
+        <p class="row"><span>Возрастной статус:</span> <b id="ageStatus">—</b></p>
+        <p class="row"><span>Статус Junior:</span> <b id="juniorStatus">—</b></p>
+      </section>
+
+      <section class="card card-price">
+        <h3>🔐 Доступ и стоимость услуг</h3>
+        <p class="row"><span>Статус пользователя:</span> <b id="userRoleOut">—</b></p>
+        <p class="row"><span>Зарегистрирован:</span> <b id="isRegisteredOut">—</b></p>
+        <div class="result" id="accessBox">
+          <strong id="accessMessage">—</strong>
+        </div>
+        <p class="row"><span>Исходная стоимость:</span> <b id="basePriceOut">—</b></p>
+        <p class="row"><span>Скидка:</span> <b id="discountPercentOut">—</b></p>
+        <p class="row"><span>Сумма скидки:</span> <b id="discountSumOut">—</b></p>
+        <div class="result" id="finalBox">
+          <small>Итоговая стоимость:</small>
+          <strong id="finalPriceOut">—</strong>
+        </div>
+      </section>
+
+      <section class="card card-category">
+        <h3>📁 Выбор категории проекта</h3>
+        <label for="projectType">Выберите категорию:</label>
+        <!-- Для проверки меняйте атрибут selected и обновляйте страницу -->
+        <select id="projectType">
+          <option value="web" selected>Веб-сайт</option>
+          <option value="mobile">Мобильное приложение</option>
+          <option value="game">Игра</option>
+          <option value="design">UX/UI дизайн</option>
+          <option value="other">Другое</option>
+        </select>
+        <div class="result" id="categoryBox">
+          <small>Выбранная категория:</small>
+          <strong id="categoryName">—</strong>
+          <p id="categoryDescription">—</p>
+          <p class="example">Пример: <span id="categoryExample">—</span></p>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="card card-summary">
+      <h3>⭐ Итоговая карточка разработчика</h3>
+      <div class="summary-grid">
+        <div class="summary-avatar">👨‍💻</div>
+        <ul class="summary-list">
+          <li><span>Имя:</span> <b id="cardName">—</b></li>
+          <li><span>Возраст:</span> <b id="cardAge">—</b></li>
+          <li><span>Количество проектов:</span> <b id="cardProjects">—</b></li>
+          <li><span>Опыт:</span> <b id="cardExperience">—</b></li>
+          <li><span>Уровень:</span> <b id="cardLevel">—</b></li>
+          <li><span>Статус Junior:</span> <b id="cardJunior">—</b></li>
+          <li><span>Категория проекта:</span> <b id="cardCategory">—</b></li>
+          <li><span>Описание:</span> <b id="cardDescription">—</b></li>
+          <li><span>Пример проекта:</span> <b id="cardExample">—</b></li>
+          <li><span>Доступ к проектам:</span> <b id="cardAccess">—</b></li>
+          <li><span>Базовая стоимость:</span> <b id="cardBasePrice">—</b></li>
+          <li><span>Скидка:</span> <b id="cardDiscount">—</b></li>
+          <li><span>Итоговая стоимость:</span> <b id="cardFinalPrice">—</b></li>
+          <li><span>Статус проекта:</span> <b id="cardProjectStatus">—</b></li>
+        </ul>
+        <div class="quote" id="cardDataCheck">—</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">Growing Landing · Лабораторная работа №7</footer>
+
+  <script src="js/about.js"></script>
+</body>
+</html>
