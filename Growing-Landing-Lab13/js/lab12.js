@@ -162,6 +162,8 @@ if (document.querySelector("#projects-list")) {
   const counter = document.querySelector("#count");
   const emptyState = document.querySelector("#empty-state");
   const showMoreButton = document.querySelector("#show-more");
+  const searchInput = document.querySelector("#project-search");
+  const clearButton = document.querySelector("#clear-search");
 
   // pageSize — размер одной порции, limit — сколько карточек можно показать сейчас.
   const pageSize = 4;
@@ -170,6 +172,7 @@ if (document.querySelector("#projects-list")) {
   let technology = "all";
   let sortBy = "default";
   let limit = 4;
+  let query = "";
 
   // Задание 7. Каждая карточка собирается из DOM-элементов.
   function createProjectCard(project) {
@@ -240,6 +243,14 @@ if (document.querySelector("#projects-list")) {
       projectsList.appendChild(createProjectCard(project));
     });
   }
+  function searchProjects(projects, query = "") {
+    query = query.trim().toLowerCase();
+    return projects.filter(project =>
+      project.title.toLowerCase().includes(query) || 
+      project.description.toLowerCase().includes(query) ||
+      project.technologies.some(teach =>teach.toLowerCase().includes(query))
+    );
+  }
 
   // Задания 9–11. Сортировка меняет только копию результата.
   function filterProjects(projects, category = "all") {
@@ -303,7 +314,8 @@ if (document.querySelector("#projects-list")) {
   // Задание 15. Все элементы интерфейса получают один результат фильтрации.
   function updateProjects() {
     // Сначала фильтруем по категории, затем по технологии и сортируем получившийся список.
-    const byCategory = filterProjects(projects, category);
+    const searched = searchProjects(projects, query);
+    const byCategory = filterProjects(searched, category);
     const byTechnology = filterByTechnology(byCategory, technology);
     const sorted = sortProjects(byTechnology, sortBy);
 
@@ -347,6 +359,18 @@ if (document.querySelector("#projects-list")) {
 
   // Передаём showMore без скобок. Браузер сам вызовет функцию при клике.
   showMoreButton.addEventListener("click", showMore);
+  searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    limit = 4;
+    updateProjects();
+  });
+
+  clearButton.addEventListener("click", () => {
+    searchInput.value = "";
+    query = "";
+    limit = 4;
+    updateProjects()
+  });
   // Первый вызов после подключения обработчиков рисует начальное состояние.
   updateProjects();
-}
+};
