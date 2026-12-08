@@ -374,3 +374,53 @@ if (document.querySelector("#projects-list")) {
   // Первый вызов после подключения обработчиков рисует начальное состояние.
   updateProjects();
 };
+const contactForm = document.querySelector("#contact-form");
+const contactName = document.querySelector("#contact-name");
+const contactEmail = document.querySelector("#contact-email");
+const contactPhone = document.querySelector("#contact-phone");
+const contactMessage = document.querySelector("#contact-message");
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const phoneError = document.querySelector("#phone-error");
+const messageError = document.querySelector("#message-error");
+const formFeedback = document.querySelector("#form-feedback");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  nameError.textContent = "";
+  emailError.textContent = "";
+  phoneError.textContent = "";
+  messageError.textContent = "";
+  formFeedback.textContent = "";
+
+  let isValid = true;
+
+  const name = contactName.value.trim();
+  if (name.length < 2) {
+    nameError.textContent = "Имя должно быть от 2 букв";
+    isValid = false;
+  }
+
+  const email = contactEmail.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailError.textContent = "Введите корректный email";
+    isValid = false;
+  }
+
+  const phone = contactPhone.value.replace(/\s/g, "");
+  if (!/^\+996\d{9}$/.test(phone)) {
+    phoneError.textContent = "Формат: +996700123456";
+    isValid = false;
+  }
+
+  const message = contactMessage.value.trim();
+  if (message.length < 10) {
+    messageError.textContent = "Сообщение от 10 символов";
+    isValid = false;
+  }
+
+  if (!isValid) return;
+
+  formFeedback.textContent = "Спасибо! Сообщение отправлено.";
+  contactForm.reset();
+});
