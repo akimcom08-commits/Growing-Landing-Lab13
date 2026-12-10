@@ -1009,6 +1009,28 @@ button {
     margin-bottom: 1.5rem
 }
 
+.search-box {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.search-box label {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 600;
+}
+#project-search {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
 .portfolio-filters {
     display: flex;
     flex-wrap: wrap;
