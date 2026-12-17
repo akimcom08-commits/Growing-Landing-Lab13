@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛР №14. Проверка LocalStorage</title>
+<h1>Проверка LocalStorage</h1>
+<p id="instructions">Откройте эту страницу на отдельном учебном адресе 127.0.0.1:8014.</p>
+<button id="write" disabled>Записать</button>
+<button id="remove" disabled>Удалить ключ</button>
+<button id="clear" disabled>Очистить тестовое хранилище</button>
+<pre id="output" aria-live="polite"></pre>
+<script>
+  // clear() доступен только на отдельном адресе, выделенном для этого упражнения.
+  if (location.origin === "http://127.0.0.1:8014") {
+    document.querySelector("#instructions").textContent =
+      "Нажмите «Записать», обновите страницу, затем проверьте удаление и очистку.";
+    const key = "lab14-demo";
+    function showStorage() {
+      const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i));
+      document.querySelector("#output").textContent =
+        `getItem: ${localStorage.getItem(key)}\nlength: ${localStorage.length}\nkey(i): ${keys.join(", ")}`;
+    }
+    const actions = {
+      write: () => localStorage.setItem(key, "42"),
+      remove: () => localStorage.removeItem(key),
+      clear: () => localStorage.clear(),
+    };
+    Object.entries(actions).forEach(([id, action]) => {
+      const button = document.getElementById(id);
+      button.disabled = false;
+      button.addEventListener("click", () => {
+        action();
+        showStorage();
+      });
+    });
+    showStorage();
+  }
+</script>
+</html>
